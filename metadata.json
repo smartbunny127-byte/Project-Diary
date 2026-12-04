@@ -1,0 +1,6 @@
+{
+  "name": "Project Diary",
+  "description": "A collaborative project diary and expense tracker where teams record chronological project memories, track INR expenses, manage roles, and invite collaborators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

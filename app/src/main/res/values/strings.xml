@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Project Diary</string>
+    <string name="tab_stages">Stages</string>
+    <string name="tab_daily">Daily</string>
+    <string name="tab_planner">Planner</string>
+    <string name="tab_costs">Costs</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="add_stage">Add Stage</string>
+    <string name="add_task">Add Task</string>
+    <string name="log_activity">Log Activity</string>
+    <string name="log_setup_cost">Log Cost</string>
+    <string name="export_ledger">Export Ledger</string>
+    <string name="today_label">Today</string>
+    <string name="tomorrow_label">Tomorrow</string>
+    <string name="pick_date_label">Pick Date</string>
+</resources>

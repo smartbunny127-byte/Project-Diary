@@ -1,0 +1,240 @@
+{
+  "entities": {
+    "BusinessProfile": {
+      "title": "Business Profile",
+      "description": "Founder business setup workspace settings and target capital budget in INR.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "businessName": {
+          "type": "string",
+          "description": "Name of the business venture being set up."
+        },
+        "founderName": {
+          "type": "string",
+          "description": "Display name of the founder."
+        },
+        "capitalBudgetInr": {
+          "type": "number",
+          "description": "Target business setup capital budget in Indian Rupees."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "businessName", "founderName", "capitalBudgetInr", "createdAt", "updatedAt"]
+    },
+    "BusinessStage": {
+      "title": "Business Setup Stage",
+      "description": "A licence, registration, or business setup milestone tracked by status and estimated INR fee.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Stage or licence name (e.g., GST Registration, Trade Licence)."
+        },
+        "authority": {
+          "type": "string",
+          "description": "Issuing authority, portal, or office."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "IN_PROGRESS", "COMPLETED"],
+          "description": "Current stage status."
+        },
+        "estimatedCostInr": {
+          "type": "number",
+          "description": "Expected or official fee in INR."
+        },
+        "dueDateKey": {
+          "type": "string",
+          "description": "Optional target date formatted YYYY-MM-DD or empty string."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Required documents, reference number, or status notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "title", "authority", "status", "estimatedCostInr", "dueDateKey", "notes", "createdAt", "updatedAt"]
+    },
+    "DailyTask": {
+      "title": "Daily To-Do Task",
+      "description": "Action item scheduled for today, tomorrow, or any selected calendar date.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Task description."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Scheduled calendar date in YYYY-MM-DD format."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Completion state of the task."
+        },
+        "timeSlot": {
+          "type": "string",
+          "description": "Optional scheduled time label."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional context for the task."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "title", "dateKey", "completed", "timeSlot", "notes", "createdAt", "updatedAt"]
+    },
+    "DailyActivity": {
+      "title": "Daily Activity Log",
+      "description": "Chronological daily founder activity and self-awareness reflection.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short headline of the activity."
+        },
+        "details": {
+          "type": "string",
+          "description": "Reflection, office visit details, or progress notes."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Date of activity in YYYY-MM-DD format."
+        },
+        "focusState": {
+          "type": "string",
+          "enum": ["FOCUSED", "STEADY", "BLOCKED", "MILESTONE"],
+          "description": "Founder self-awareness indicator for the entry."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "title", "details", "dateKey", "focusState", "createdAt", "updatedAt"]
+    },
+    "SetupCost": {
+      "title": "Business Setup Cost",
+      "description": "INR expense entry for business formation, licences, legal, or setup costs.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Expense description."
+        },
+        "amountInr": {
+          "type": "number",
+          "description": "Amount spent in Indian Rupees."
+        },
+        "bucket": {
+          "type": "string",
+          "enum": ["LICENCES", "LEGAL_CA", "OFFICE_SETUP", "BRANDING", "TRAVEL_OPS", "OTHER"],
+          "description": "Setup cost category."
+        },
+        "paymentMode": {
+          "type": "string",
+          "enum": ["UPI", "BANK_TRANSFER", "CARD", "CASH"],
+          "description": "Payment mode."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Expense date in YYYY-MM-DD format."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Vendor or challan notes."
+        },
+        "receiptLocalPath": {
+          "type": "string",
+          "description": "Optional on-device path to an attached receipt snapshot."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "title", "amountInr", "bucket", "paymentMode", "dateKey", "notes", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/BusinessProfile" },
+      "description": "Per-user business setup profile and capital budget."
+    },
+    "/users/{userId}/stages/{stageId}": {
+      "schema": { "$ref": "#/entities/BusinessStage" },
+      "description": "Business development stages, licences, and registrations owned by the user."
+    },
+    "/users/{userId}/daily_tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/DailyTask" },
+      "description": "Scheduled daily to-do tasks for today, tomorrow, or any planned calendar day."
+    },
+    "/users/{userId}/daily_activities/{activityId}": {
+      "schema": { "$ref": "#/entities/DailyActivity" },
+      "description": "Chronological daily activity and self-awareness logs."
+    },
+    "/users/{userId}/setup_costs/{costId}": {
+      "schema": { "$ref": "#/entities/SetupCost" },
+      "description": "Business setting-up INR expenses."
+    }
+  }
+}
