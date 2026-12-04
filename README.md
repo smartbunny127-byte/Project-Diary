@@ -8,6 +8,13 @@
 
 ---
 
+## Prebuilt Debug APK
+
+- **Debug Outputs Folder:** [`app/build/outputs/apk/debug/`](./app/build/outputs/apk/debug/)
+- **Installable Debug APK:** [`app-debug.apk`](./app/build/outputs/apk/debug/app-debug.apk)
+
+---
+
 ## Key Features
 
 - **Google Sign-In & Cloud Sync:** First-launch authentication via Jetpack Credential Manager (`GetSignInWithGoogleOption` / `GetGoogleIdOption`) paired with Firebase Authentication and Cloud Firestore.
