@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Diary — Android App | AlphaMoon Enterprises</title>
+  <meta
+    name="description"
+    content="Project Diary by AlphaMoon Enterprises — A simple Android application for maintaining project diaries, tracking daily progress and recording project expenses."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700&family=Lato:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top" aria-label="AlphaMoon Enterprises Home">
+        <span class="brand-mark" aria-hidden="true">PD</span>
+        <span class="brand-text">Project <span>Diary</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#about">About</a>
+        <a
+          class="nav-cta"
+          href="https://github.com/smartbunny127-byte/Project-Diary/releases/download/v1.0.0/app-debug.apk"
+        >
+          Download APK
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <p class="eyebrow">AlphaMoon Enterprises &middot; Android App</p>
+            <h1>Project Diary</h1>
+            <p class="lead">
+              A simple Android application for maintaining project diaries, tracking
+              daily progress and recording project expenses.
+            </p>
+            <div class="hero-actions">
+              <a
+                id="downloadApkBtn"
+                class="btn btn-primary"
+                href="https://github.com/smartbunny127-byte/Project-Diary/releases/download/v1.0.0/app-debug.apk"
+                download="app-debug.apk"
+              >
+                Download Android APK (v1.0.0)
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/smartbunny127-byte/Project-Diary/releases/tag/v1.0.0"
+              >
+                View Release Notes
+              </a>
+            </div>
+            <p class="private-note">
+              Testing Pre-release &middot; Private repository assets require GitHub sign-in on your Android device.
+            </p>
+          </div>
+
+          <div class="hero-preview" aria-label="App interface overview">
+            <div class="phone-frame">
+              <div class="phone-top">
+                <span class="phone-label">PROJECT DIARY</span>
+                <span class="phone-pill">v1.0.0</span>
+              </div>
+              <div class="phone-summary">
+                <span class="summary-kicker">SETUP LEDGER</span>
+                <strong class="summary-amount">₹4,85,000</strong>
+                <span class="summary-sub">Licences &middot; Daily Tasks &middot; Planner</span>
+              </div>
+              <div class="phone-list">
+                <div class="phone-row">
+                  <span>GST &amp; Trade Licence</span>
+                  <span class="status-tag">In Progress</span>
+                </div>
+                <div class="phone-row">
+                  <span>Daily Progress Log</span>
+                  <span class="status-tag">Today</span>
+                </div>
+                <div class="phone-row">
+                  <span>Monthly Planner</span>
+                  <span class="status-tag">Synced</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="version-strip" aria-label="Version and technical information">
+          <div class="meta-item">
+            <span class="meta-label">Version</span>
+            <span class="meta-value">v1.0.0 (Debug Pre-release)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Package Name</span>
+            <span class="meta-value mono">com.aistudio.projectdiary.mkrvtp</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Compatibility</span>
+            <span class="meta-value">Android 7.0+ (API 24–36)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Cloud Sync</span>
+            <span class="meta-value">Google Sign-In &amp; Firestore</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Capabilities</p>
+          <h2>Built for Clarity, Daily Execution &amp; Finance Control</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="card">
+            <span class="card-num">01</span>
+            <h3>Project &amp; Registration Stages</h3>
+            <p>
+              Organize business setup milestones, licences, and registrations with
+              authorities, target dates, estimated costs, and live status tracking.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">02</span>
+            <h3>Daily Activities &amp; To-Do Lists</h3>
+            <p>
+              Log daily progress entries and plan focused checklists for today,
+              tomorrow, or any selected calendar date.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">03</span>
+            <h3>Monthly Calendar Planner</h3>
+            <p>
+              Inspect upcoming deadlines, scheduled tasks, and daily activity logs
+              across a clean, distraction-free monthly calendar.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">04</span>
+            <h3>INR Expense &amp; Cost Ledger</h3>
+            <p>
+              Record business setting-up expenses in Indian Rupee (₹) formatting across
+              setup categories, payment modes, and optional photo receipts.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">05</span>
+            <h3>Google Sign-In &amp; Cloud Backup</h3>
+            <p>
+              First-launch Google authentication paired with Cloud Firestore keeps your
+              diary, tasks, and financial records synced across sessions.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-num">06</span>
+            <h3>Editorial Cream &amp; Charcoal Design</h3>
+            <p>
+              Crafted with crisp 0–2 dp geometry, Exo 2 and Lato typography, and slim
+              outlined icons for effortless readability on mobile.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Android Setup</p>
+          <h2>How to Install the Testing APK</h2>
+        </div>
+
+        <div class="install-box">
+          <ol class="steps-list">
+            <li>
+              <strong>Sign in to GitHub (Private Release):</strong> Because
+              <code>Project-Diary</code> is a private repository, make sure your mobile
+              browser is signed into an authorized GitHub account.
+            </li>
+            <li>
+              <strong>Download the APK:</strong> Tap
+              <a href="https://github.com/smartbunny127-byte/Project-Diary/releases/download/v1.0.0/app-debug.apk">
+                Download Android APK (v1.0.0)
+              </a>
+              to save <code>app-debug.apk</code> to your Android phone.
+            </li>
+            <li>
+              <strong>Allow Unknown Apps:</strong> When prompted by Android, enable
+              <em>Install unknown apps</em> for your browser or Files app.
+            </li>
+            <li>
+              <strong>Install &amp; Sign In:</strong> Tap <code>app-debug.apk</code> to
+              install, open <strong>Project Diary</strong>, and sign in with Google to
+              start syncing your workspace.
+            </li>
+          </ol>
+
+          <div class="install-actions">
+            <a
+              class="btn btn-dark"
+              href="https://github.com/smartbunny127-byte/Project-Diary/releases/download/v1.0.0/app-debug.apk"
+              download="app-debug.apk"
+            >
+              Download app-debug.apk
+            </a>
+            <button id="copyLinkBtn" class="btn btn-ghost" type="button">
+              Copy Direct APK Link
+            </button>
+          </div>
+          <p id="copyFeedback" class="copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <p class="section-kicker">About</p>
+            <h2>Designed by AlphaMoon Enterprises</h2>
+          </div>
+          <div class="about-body">
+            <p>
+              <strong>Project Diary</strong> was created for founders and independent
+              operators who need self-awareness over daily progress and disciplined
+              control over setup costs without bloated project management tools.
+            </p>
+            <p>
+              Built natively with Kotlin, Jetpack Compose, Material Design 3, and
+              Firebase, it combines lightweight daily journaling with structured stage
+              tracking and Indian Rupee expense accountability.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">AlphaMoon Enterprises</strong>
+        <p class="footer-sub">Project Diary &middot; Android v1.0.0 Pre-release</p>
+      </div>
+      <div class="footer-meta">
+        <span>&copy; <span id="currentYear">2026</span> AlphaMoon Enterprises. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
