@@ -1,0 +1,13 @@
+Application Name: Project Diary
+Publisher: AlphaMoon Enterprises
+Package Name: com.aistudio.projectdiary.mkrvtp
+Version Name: 1.0.0
+Version Code: 1
+Release Type: Initial testing release (Pre-release)
+Build Type: Debug
+Signing Config: debugConfig (debug.keystore)
+Minimum SDK: 24 (Android 7.0)
+Target SDK: 36
+Compile SDK: 36.1
+Primary Stack: Kotlin, Jetpack Compose, Material 3, Firebase Auth, Cloud Firestore
+APK Filename: app-debug.apk

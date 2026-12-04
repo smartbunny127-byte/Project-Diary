@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - "artifacts/**"
+      - "artifacts/app-debug.apk"
       - "website/**"
   workflow_dispatch:
 
@@ -40,9 +40,49 @@ jobs:
           chmod +x gradlew
           ./gradlew :app:assembleDebug --no-daemon
 
-      - name: Verify APK output
+      - name: Verify APK size, package name, and debug signature
         run: |
-          ls -lh app/build/outputs/apk/debug/app-debug.apk
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          ls -lh "$APK"
+          BUILD_TOOLS_DIR="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
+          "$BUILD_TOOLS_DIR/apksigner" verify --print-certs "$APK"
+          "$BUILD_TOOLS_DIR/aapt2" dump badging "$APK" | grep -E "package: name='com\.aistudio\.projectdiary\.mkrvtp'|sdkVersion:'24'"
+
+      - name: Assemble Project-Diary-v1.0.0-Full-Package.zip
+        run: |
+          STAGE_DIR="$(mktemp -d)"
+          ROOT_DIR="$STAGE_DIR/Project-Diary"
+          mkdir -p "$ROOT_DIR/android-project" "$ROOT_DIR/artifacts" "$ROOT_DIR/release"
+
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.gradle' \
+            --exclude='app/build' \
+            --exclude='build' \
+            --exclude='.build-outputs' \
+            --exclude='artifacts' \
+            --exclude='release' \
+            --exclude='website' \
+            --exclude='debug.keystore' \
+            --exclude='.env' \
+            --exclude='local.properties' \
+            --exclude='*-debug.log' \
+            ./ "$ROOT_DIR/android-project/"
+
+          cp app/build/outputs/apk/debug/app-debug.apk "$ROOT_DIR/artifacts/app-debug.apk"
+          cp artifacts/README-INSTALLATION.md "$ROOT_DIR/artifacts/README-INSTALLATION.md"
+          cp artifacts/BUILD-INFO.txt "$ROOT_DIR/artifacts/BUILD-INFO.txt"
+
+          cp release/RELEASE-NOTES.md "$ROOT_DIR/release/RELEASE-NOTES.md"
+          cp release/CHANGELOG.md "$ROOT_DIR/release/CHANGELOG.md"
+          cp release/VERSION.txt "$ROOT_DIR/release/VERSION.txt"
+
+          (cd "$STAGE_DIR" && zip -r "$GITHUB_WORKSPACE/Project-Diary-v1.0.0-Full-Package.zip" Project-Diary)
+
+          test -s Project-Diary-v1.0.0-Full-Package.zip
+          unzip -t Project-Diary-v1.0.0-Full-Package.zip >/dev/null
+          unzip -l Project-Diary-v1.0.0-Full-Package.zip | grep "Project-Diary/artifacts/app-debug.apk"
 
       - name: Commit APK to artifacts/app-debug.apk
         run: |
@@ -56,22 +96,29 @@ jobs:
             git push origin HEAD:main
           fi
 
-      - name: Upload Debug APK workflow artifact
+      - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: project-diary-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: project-diary-v1.0.0-full-package
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            Project-Diary-v1.0.0-Full-Package.zip
           if-no-files-found: error
 
-      - name: Publish v1.0.0 Pre-release with Debug APK
+      - name: Publish v1.0.0 Pre-release with APK and Full Package ZIP
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if gh release view v1.0.0 >/dev/null 2>&1; then
-            gh release upload v1.0.0 app/build/outputs/apk/debug/app-debug.apk --clobber
+            gh release upload v1.0.0 \
+              app/build/outputs/apk/debug/app-debug.apk \
+              Project-Diary-v1.0.0-Full-Package.zip \
+              --clobber
           else
-            gh release create v1.0.0 app/build/outputs/apk/debug/app-debug.apk \
+            gh release create v1.0.0 \
+              app/build/outputs/apk/debug/app-debug.apk \
+              Project-Diary-v1.0.0-Full-Package.zip \
               --prerelease \
-              --title "Project Diary – Initial Testing Build" \
-              --notes "Initial Android debug build for installation and testing."
+              --title "Project Diary v1.0.0 – Initial Testing Build" \
+              --notes-file release/RELEASE-NOTES.md
           fi
